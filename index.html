@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ramo 3D</title>
-<meta name="description" content="Simulador 3D de ramos de flores: rosas rojas, tulipanes y flor nube, envueltos en organza, kraft o tul, o en un florero de cristal.">
-<meta name="theme-color" content="#e9a07c">
+<meta name="description" content="Simulador 3D de ramos de flores: rosas, tulipanes, girasoles, margaritas y flor nube bajo un cielo estrellado, envueltos en organza, kraft o tul, o en un florero de cristal.">
+<meta name="theme-color" content="#151a3a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%239b1026'/%3E%3Cpath d='M16 9c4 0 6 3 6 6s-3 6-6 6-6-2-6-5 2-4 5-4 3 2 3 3' fill='none' stroke='%23f4a0a8' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,11 +23,11 @@
   color-scheme:light;
   --crimson:#9b1026;--coral:#ee7f86;--cream:#f6ead2;--leaf:#4f6b3a;
   --ink:#3a1714;--ink-soft:#71463d;
-  --glass:rgba(255,243,232,.62);--glass-brd:rgba(255,255,255,.62);--glass-hi:rgba(255,255,255,.6);
+  --glass:rgba(255,245,238,.8);--glass-brd:rgba(255,255,255,.62);--glass-hi:rgba(255,255,255,.6);
   --shadow:0 24px 60px -24px rgba(96,32,20,.55),0 2px 10px -4px rgba(96,32,20,.22);
   --chip:rgba(255,255,255,.5);--chip-hover:rgba(255,255,255,.82);--chip-brd:rgba(122,52,40,.17);
   --on:#9b1026;--on-ink:#fff6f0;--track:rgba(122,52,40,.2);--focus:#1d5878;
-  --bg0:#fde6d2;--bg1:#f4b892;--bg2:#d27a56;--bg3:#8e4029;
+  --bg0:#5a3f63;--bg1:#25295a;--bg2:#121838;--bg3:#070a1c;
 }
 :root[data-theme="dark"]{
   color-scheme:dark;
@@ -36,19 +36,19 @@
   --shadow:0 24px 60px -24px rgba(0,0,0,.75),0 2px 10px -4px rgba(0,0,0,.4);
   --chip:rgba(255,235,235,.06);--chip-hover:rgba(255,235,235,.13);--chip-brd:rgba(255,200,205,.2);
   --on:#c4263f;--on-ink:#fff;--track:rgba(255,215,215,.2);--focus:#ffd28a;
-  --bg0:#7d2b40;--bg1:#521628;--bg2:#2c0c17;--bg3:#13050a;
+  --bg0:#2a1527;--bg1:#0d0e24;--bg2:#06071a;--bg3:#020309;
 }
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
 body{overflow:hidden;font-family:"Bricolage Grotesque",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);
-  background:radial-gradient(120% 95% at 62% 32%,var(--bg0) 0%,var(--bg1) 36%,var(--bg2) 70%,var(--bg3) 100%);
+  background:radial-gradient(120% 95% at 60% 80%,var(--bg0) 0%,var(--bg1) 40%,var(--bg2) 72%,var(--bg3) 100%);
   -webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
 button{font:inherit;color:inherit}
 #scene{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline:none}
 #scene:active{cursor:grabbing}
 #scene:focus-visible{outline:3px solid var(--focus);outline-offset:-6px}
 :focus-visible{outline:3px solid var(--focus);outline-offset:2px}
-.sig{position:fixed;z-index:4;top:calc(14px + env(safe-area-inset-top,0px));right:18px;margin:0;font-size:15px;font-weight:600;letter-spacing:.01em;opacity:.72;pointer-events:none}
+.sig{position:fixed;z-index:4;top:calc(14px + env(safe-area-inset-top,0px));right:18px;margin:0;font-size:15px;font-weight:600;letter-spacing:.01em;color:#fff7ee;opacity:.8;pointer-events:none}
 
 .panel{position:fixed;z-index:5;top:16px;left:16px;width:350px;max-height:calc(100dvh - 32px);display:flex;flex-direction:column;
   background:var(--glass);-webkit-backdrop-filter:blur(20px) saturate(1.4);backdrop-filter:blur(20px) saturate(1.4);
@@ -141,6 +141,14 @@ input[type=range]:focus-visible::-moz-range-thumb{outline:3px solid var(--focus)
         <button type="button" class="chip" data-flower="tulip" aria-pressed="false">
           <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#f6ead2"/><path d="M16 30V18" stroke="#7fa35a" stroke-width="2.2" stroke-linecap="round"/><path d="M16 26c-3-3-7-3-8-7 4 0 7 2 8 6z" fill="#8db166"/><path d="M9.5 9.5c2 .8 3.6 2 4.4 3.4L16 7l2.1 5.9c.8-1.4 2.4-2.6 4.4-3.4.6 5.6-1.6 9.6-6.5 9.6s-7.1-4-6.5-9.6z" fill="#ee7f86"/><path d="M16 7l2.1 5.9-2.1 6.6-2.1-6.6z" fill="#f7b3b5"/></svg>
           Tulipanes
+        </button>
+        <button type="button" class="chip" data-flower="sunflower" aria-pressed="false">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#26314f"/><g fill="#f5b417"><ellipse cx="16" cy="6.6" rx="2.4" ry="5" transform="rotate(0 16 16)"/><ellipse cx="16" cy="6.6" rx="2.4" ry="5" transform="rotate(30 16 16)"/><ellipse cx="16" cy="6.6" rx="2.4" ry="5" transform="rotate(60 16 16)"/><ellipse cx="16" cy="6.6" rx="2.4" ry="5" transform="rotate(90 16 16)"/><ellipse cx="16" cy="6.6" rx="2.4" ry="5" transform="rotate(120 16 16)"/><ellipse cx="16" cy="6.6" rx="2.4" ry="5" transform="rotate(150 16 16)"/><ellipse cx="16" cy="6.6" rx="2.4" ry="5" transform="rotate(180 16 16)"/><ellipse cx="16" cy="6.6" rx="2.4" ry="5" transform="rotate(210 16 16)"/><ellipse cx="16" cy="6.6" rx="2.4" ry="5" transform="rotate(240 16 16)"/><ellipse cx="16" cy="6.6" rx="2.4" ry="5" transform="rotate(270 16 16)"/><ellipse cx="16" cy="6.6" rx="2.4" ry="5" transform="rotate(300 16 16)"/><ellipse cx="16" cy="6.6" rx="2.4" ry="5" transform="rotate(330 16 16)"/></g><circle cx="16" cy="16" r="5.6" fill="#4a250c"/><circle cx="16" cy="16" r="3.2" fill="#2a1406"/></svg>
+          Girasoles
+        </button>
+        <button type="button" class="chip" data-flower="daisy" aria-pressed="false">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#5f7f4a"/><g fill="#fffdf6"><ellipse cx="16" cy="7.2" rx="1.7" ry="5.2" transform="rotate(0 16 16)"/><ellipse cx="16" cy="7.2" rx="1.7" ry="5.2" transform="rotate(24 16 16)"/><ellipse cx="16" cy="7.2" rx="1.7" ry="5.2" transform="rotate(48 16 16)"/><ellipse cx="16" cy="7.2" rx="1.7" ry="5.2" transform="rotate(72 16 16)"/><ellipse cx="16" cy="7.2" rx="1.7" ry="5.2" transform="rotate(96 16 16)"/><ellipse cx="16" cy="7.2" rx="1.7" ry="5.2" transform="rotate(120 16 16)"/><ellipse cx="16" cy="7.2" rx="1.7" ry="5.2" transform="rotate(144 16 16)"/><ellipse cx="16" cy="7.2" rx="1.7" ry="5.2" transform="rotate(168 16 16)"/><ellipse cx="16" cy="7.2" rx="1.7" ry="5.2" transform="rotate(192 16 16)"/><ellipse cx="16" cy="7.2" rx="1.7" ry="5.2" transform="rotate(216 16 16)"/><ellipse cx="16" cy="7.2" rx="1.7" ry="5.2" transform="rotate(240 16 16)"/><ellipse cx="16" cy="7.2" rx="1.7" ry="5.2" transform="rotate(264 16 16)"/><ellipse cx="16" cy="7.2" rx="1.7" ry="5.2" transform="rotate(288 16 16)"/><ellipse cx="16" cy="7.2" rx="1.7" ry="5.2" transform="rotate(312 16 16)"/><ellipse cx="16" cy="7.2" rx="1.7" ry="5.2" transform="rotate(336 16 16)"/></g><circle cx="16" cy="16" r="3.8" fill="#f2b705"/></svg>
+          Margaritas
         </button>
         <button type="button" class="chip" data-flower="cloud" aria-pressed="false">
           <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#5f7b4a"/><path d="M16 28V18M16 20l-5-5M16 19l5-6M11 15l-2-4M21 13l3-3" stroke="#a9c08b" stroke-width="1.2" fill="none" stroke-linecap="round"/><g fill="#fffdf7"><circle cx="9" cy="10" r="2.3"/><circle cx="12.5" cy="7.6" r="2.1"/><circle cx="16.4" cy="8.6" r="2.4"/><circle cx="20.6" cy="7.4" r="2"/><circle cx="24" cy="10" r="2.3"/><circle cx="11" cy="13" r="2"/><circle cx="15" cy="12.4" r="2.2"/><circle cx="19.4" cy="11.6" r="2.3"/><circle cx="22.4" cy="14" r="1.8"/><circle cx="7.6" cy="14" r="1.6"/></g><circle cx="17.6" cy="15.2" r="1.3" fill="#d7e6bf"/></svg>
@@ -579,6 +587,89 @@ function buildFloret() {
 const buildTwig = () => ({ geo: prep(new THREE.CylinderGeometry(1, 1, 1, 5, 1, true).translate(0, 0.5, 0)) });
 const buildBud = () => ({ geo: prep(new THREE.SphereGeometry(1, 7, 5)) });
 
+/* --------------------- Girasoles y margaritas --------------------- */
+const V2 = (x, y) => new THREE.Vector2(x, y);
+// Disco central abombado (u: ángulo, v: radio) con colores y relieve por vértice.
+function discGeo(R, h, nt, nr, colorFn, bump) {
+  return surface(nt, nr, (u, v, p, c) => {
+    const th = u * TAU, r = v * R;
+    p.set(Math.cos(th) * r, h * (1 - v * v) + (bump ? bump(th, v) : 0), Math.sin(th) * r);
+    colorFn(th, v, c);
+  });
+}
+
+function buildSunflower(seed) {
+  const rng = new Rng(seed), parts = [], R = 0.17;
+  const dk = col('#241004'), br = col('#5b3110'), ring = col('#8c6a16'), mid = col('#4a4a14');
+  const seeds = (th, rr) => Math.sin(21 * th - 60 * rr) * Math.sin(13 * th + 38 * rr); // espirales 13/21
+  parts.push(discGeo(R, 0.035, 96, 22, (th, rr, c) => {
+    c.copy(dk).lerp(br, 0.5 + 0.5 * seeds(th, rr));
+    c.lerp(ring, sstep(0.78, 1, rr) * 0.8).lerp(mid, sstep(0.22, 0, rr) * 0.6);
+  }, (th, rr) => 0.004 * seeds(th, rr)));
+  const PB = col('#b86f05'), PM = col('#f2a50a'), PT = col('#ffc21a');
+  for (let row = 0; row < 2; row++) {
+    const n = 17;
+    for (let i = 0; i < n; i++) {
+      parts.push(petalSurface({
+        az: ((i + row * 0.5) / n) * TAU + rng.range(-0.05, 0.05), r0: R * 0.92, y0: 0.012 - row * 0.01,
+        L: (0.23 + row * 0.025) * rng.range(0.9, 1.08), W: 0.045 * rng.range(0.9, 1.1),
+        a0: row ? 1.45 : 1.22, a1: rng.range(0.05, 0.35), reflex: 0, cupK: 5, roll: 0, tip: 0.2,
+        wave: 0.06, ph: rng.range(0, TAU), width: v => Math.pow(Math.sin(Math.PI * (0.08 + 0.84 * v)), 0.75),
+      }, 4, 8, (u, v, c) => c.copy(PB).lerp(PM, sstep(0, 0.35, v)).lerp(PT, sstep(0.6, 1, v) * 0.5).multiplyScalar(row ? 0.92 : 1)));
+    }
+  }
+  const G1 = col('#3d6627'), G2 = col('#6b9440');
+  for (let i = 0; i < 20; i++) {
+    parts.push(petalSurface({
+      az: (i / 20) * TAU + 0.15, r0: R * 0.8, y0: -0.015, L: 0.11, W: 0.03, a0: 1.7, a1: 0.5, reflex: 0,
+      cupK: 3, roll: 0, tip: 0, wave: 0, ph: 0, width: v => Math.pow(1 - v, 0.7),
+    }, 2, 5, (u, v, c) => c.copy(G1).lerp(G2, v)));
+  }
+  parts.push(prep(new THREE.LatheGeometry([V2(0, -0.09), V2(0.05, -0.08), V2(0.13, -0.045), V2(R * 0.98, -0.012)], 20), G1));
+  const geo = mergeGeometries(parts);
+  parts.forEach(g => g.dispose());
+  return { geo, hull: hullPoints(geo) };
+}
+
+function buildDaisy(seed) {
+  const rng = new Rng(seed), parts = [], R = 0.042;
+  const Y1 = col('#f6c21a'), Y2 = col('#d98e05'), GC = col('#a3a52c');
+  parts.push(discGeo(R, 0.026, 40, 8, (th, rr, c) => c.copy(GC).lerp(Y1, sstep(0, 0.35, rr)).lerp(Y2, sstep(0.7, 1, rr) * 0.5),
+    (th, rr) => 0.0015 * Math.sin(13 * th - 30 * rr)));
+  const n = 21, W0 = col('#dcd9c3'), W1 = col('#ffffff');
+  for (let i = 0; i < n; i++) {
+    parts.push(petalSurface({
+      az: (i / n) * TAU + rng.range(-0.06, 0.06), r0: R * 0.9, y0: 0.004, L: 0.13 * rng.range(0.9, 1.08),
+      W: 0.017 * rng.range(0.9, 1.1), a0: rng.range(1.3, 1.5), a1: rng.range(-0.05, 0.3), reflex: 0, cupK: 6, roll: 0,
+      tip: 0.3, roundTip: true, wave: 0.03, ph: rng.range(0, TAU), width: v => Math.pow(Math.sin(Math.PI * (0.1 + 0.8 * v)), 0.5),
+    }, 3, 6, (u, v, c) => c.copy(W0).lerp(W1, sstep(0, 0.3, v))));
+  }
+  parts.push(prep(new THREE.LatheGeometry([V2(0, -0.04), V2(0.02, -0.035), V2(0.04, -0.01), V2(R * 0.95, -0.002)], 12), col('#56803a')));
+  const geo = mergeGeometries(parts);
+  parts.forEach(g => g.dispose());
+  return { geo, hull: hullPoints(geo) };
+}
+
+// Hoja simple (Y a lo largo, Z cara superior): acorazonada para girasol, lanceolada para margarita.
+function buildSimpleLeaf(len, wid, petiole, heart, dark, light) {
+  const parts = [], arch = y => -0.32 * y * y, cd = col(dark), cl = col(light);
+  if (petiole > 0) {
+    const arr = newArr(false);
+    tubeInto(arr, new THREE.CatmullRomCurve3([0, petiole * 0.5, petiole].map(y => new V3(0, y, arch(y)))), 4, 4, () => 0.008, (t, c) => c.copy(cl), 0, null);
+    parts.push(arrToGeo(arr));
+  }
+  parts.push(surface(6, 20, (u01, v, p, c) => {
+    const u = u01 * 2 - 1;
+    const w = wid * (Math.pow(Math.sin(Math.PI * Math.min(1, v * 0.98 + 0.02)), heart ? 0.5 : 0.9) + (heart ? 0.45 * Math.pow(1 - v, 3) * sstep(0, 0.12, v) : 0));
+    const y = petiole + len * v, x = u * w;
+    p.set(x, y, 0.22 * Math.abs(x) + arch(y));
+    c.copy(cd).lerp(cl, (1 - Math.abs(u)) * 0.45 + 0.15 * v);
+  }));
+  const geo = mergeGeometries(parts);
+  parts.forEach(g => g.dispose());
+  return { geo, hull: hullPoints(geo) };
+}
+
 // Plantillas: se crean una vez y se reutilizan en todos los ramos.
 const BUILDERS = {
   roseA: () => buildRoseHead(0.55, PAL.crimson, 101), roseB: () => buildRoseHead(0.82, PAL.crimson, 202),
@@ -587,6 +678,8 @@ const BUILDERS = {
   tulip0: () => buildTulipHead(0, 606), tulip1: () => buildTulipHead(0.5, 707), tulip2: () => buildTulipHead(1, 808),
   tulipLeaf0: () => buildTulipLeaf(1.1, 0.13, 1.5, 0.35), tulipLeaf1: () => buildTulipLeaf(1.32, 0.15, 1.8, -0.3),
   twig: buildTwig, floret: buildFloret, bud: buildBud,
+  sun0: () => buildSunflower(1111), sun1: () => buildSunflower(1212), daisy0: () => buildDaisy(1313), daisy1: () => buildDaisy(1414),
+  sunLeaf: () => buildSimpleLeaf(0.5, 0.2, 0.08, true, '#2f5a22', '#5d8a3a'), daisyLeaf: () => buildSimpleLeaf(0.2, 0.028, 0, false, '#3a6a2a', '#6f9a48'),
 };
 const TPL = {};
 function tpl(name) {
@@ -626,33 +719,69 @@ const scene = new THREE.Scene();
 }
 const camera = new THREE.PerspectiveCamera(34, innerWidth / innerHeight, 0.05, 120);
 
-// Fondo: degradado radial durazno → terracota con haces de luz diagonales (y versión vino).
+// Fondo: cielo estrellado con vía láctea, resplandor tras el ramo y lluvia de estrellas.
+// Se dibuja en la escena (no en CSS) para que el florero de cristal también lo refracte.
 const bgMat = new THREE.ShaderMaterial({
-  uniforms: { uAspect: { value: 1 }, uDark: { value: 0 } },
+  uniforms: {
+    uAspect: { value: 1 }, uDark: { value: 0 }, uTime: { value: 0 }, uShower: { value: -1 },
+    uSeed: { value: 0 }, uRes: { value: new THREE.Vector2(1, 1) }, uDpr: { value: 1 },
+  },
   vertexShader: 'varying vec2 vUv; void main(){ vUv = position.xy * 0.5 + 0.5; gl_Position = vec4(position.xy, 0.9999, 1.0); }',
   fragmentShader: `
-    varying vec2 vUv; uniform float uAspect; uniform float uDark;
-    float hash(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
-    float band(float s, float c, float w, float soft){ return smoothstep(c - w - soft, c - w + soft, s) * (1.0 - smoothstep(c + w - soft, c + w + soft, s)); }
+    varying vec2 vUv;
+    uniform float uAspect, uDark, uTime, uShower, uSeed, uDpr; uniform vec2 uRes;
+    float h21(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+    float h11(float x){ return fract(sin(x * 127.1 + 3.7) * 43758.5453); }
+    float stars(vec2 px, float cell, float dens, float size){
+      vec2 g = floor(px / cell), f = px - g * cell;
+      if (h21(g) > dens) return 0.0;
+      vec2 pos = (0.15 + 0.7 * vec2(h21(g + 3.7), h21(g + 9.1))) * cell;
+      float b = h21(g + 17.3), d = length(f - pos);
+      float tw = 0.72 + 0.28 * sin(uTime * (0.8 + 2.6 * b) + b * 40.0);
+      float sz = size * (0.55 + 0.9 * b);
+      return (0.3 + 0.7 * b * b) * tw * exp(-d * d / (sz * sz));
+    }
     void main(){
-      vec2 p = vUv; vec2 q = p - vec2(0.62, 0.64); q.x *= uAspect;
-      float d = length(q);
-      vec3 c0 = mix(vec3(0.99, 0.90, 0.82), vec3(0.50, 0.17, 0.25), uDark);
-      vec3 c1 = mix(vec3(0.96, 0.73, 0.58), vec3(0.33, 0.09, 0.16), uDark);
-      vec3 c2 = mix(vec3(0.82, 0.48, 0.34), vec3(0.17, 0.05, 0.09), uDark);
-      vec3 c3 = mix(vec3(0.53, 0.24, 0.15), vec3(0.06, 0.02, 0.035), uDark);
-      vec3 colr = mix(c0, c1, smoothstep(0.0, 0.5, d));
-      colr = mix(colr, c2, smoothstep(0.38, 1.0, d));
-      colr = mix(colr, c3, smoothstep(0.9, 1.65, d));
-      vec2 b = vec2(p.x * uAspect, p.y);
-      float s = dot(b, normalize(vec2(0.86, 0.5)));
-      float along = dot(b, normalize(vec2(-0.5, 0.86)));
-      float beams = band(s, 0.62, 0.075, 0.06) * 0.9 + band(s, 0.86, 0.035, 0.04) * 0.75 + band(s, 1.08, 0.1, 0.08) * 0.65 + band(s, 0.36, 0.03, 0.05) * 0.45;
-      beams *= smoothstep(-0.6, 0.4, along) * (0.65 + 0.35 * smoothstep(1.4, 0.2, d));
-      vec3 beamCol = mix(vec3(1.0, 0.94, 0.82), vec3(1.0, 0.62, 0.58), uDark);
-      colr += beamCol * beams * mix(0.2, 0.075, uDark);
-      colr *= 1.0 - 0.18 * smoothstep(0.75, 1.7, d);
-      colr += (hash(p * 913.7) - 0.5) / 255.0;
+      vec2 p = vUv, b = vec2(p.x * uAspect, p.y);
+      vec3 top = mix(vec3(0.04, 0.06, 0.16), vec3(0.012, 0.014, 0.035), uDark);
+      vec3 mid = mix(vec3(0.12, 0.14, 0.32), vec3(0.035, 0.035, 0.09), uDark);
+      vec3 hor = mix(vec3(0.40, 0.25, 0.40), vec3(0.14, 0.06, 0.13), uDark);
+      vec3 colr = mix(hor, mid, smoothstep(0.0, 0.5, p.y));
+      colr = mix(colr, top, smoothstep(0.45, 1.0, p.y));
+      vec2 q = p - vec2(0.6, 0.38); q.x *= uAspect;
+      colr += mix(vec3(0.30, 0.17, 0.16), vec3(0.12, 0.05, 0.07), uDark) * exp(-dot(q, q) * 3.2) * 0.7;
+      // vía láctea: banda diagonal tenue con algo de textura
+      float sb = dot(b - vec2(0.55 * uAspect, 0.62), normalize(vec2(0.62, -0.78)));
+      float tex = 0.6 + 0.25 * sin(b.x * 9.0 + b.y * 5.0) * sin(b.x * 4.0 - b.y * 11.0) + 0.15 * sin(b.x * 23.0 + b.y * 17.0);
+      float band = exp(-sb * sb / 0.018) * tex;
+      colr += mix(vec3(0.16, 0.15, 0.30), vec3(0.07, 0.06, 0.14), uDark) * band * 0.55;
+      // estrellas en dos capas (más densas dentro de la banda)
+      vec2 px = vUv * uRes;
+      float st = stars(px, 38.0 * uDpr, 0.5, 1.3 * uDpr) + stars(px + 517.0, 15.0 * uDpr, 0.3 + 0.35 * band, 0.75 * uDpr) * 0.6;
+      st *= smoothstep(0.03, 0.32, p.y) * mix(0.9, 1.15, uDark);
+      colr += vec3(0.92, 0.94, 1.0) * st;
+      // lluvia de estrellas: varias estelas diagonales escalonadas
+      if (uShower >= 0.0) {
+        for (int i = 0; i < 7; i++) {
+          float fi = float(i);
+          float t = uShower - (fi * 0.17 + h11(fi + uSeed) * 0.12);
+          if (t < 0.0 || t > 0.95) continue;
+          vec2 start = vec2((0.25 + 0.95 * h11(fi * 3.1 + uSeed)) * uAspect, 0.7 + 0.32 * h11(fi * 7.7 + uSeed));
+          vec2 dir = normalize(vec2(-1.0, -0.58 - 0.2 * h11(fi * 1.9 + uSeed)));
+          vec2 head = start + dir * (0.75 + 0.35 * h11(fi * 5.3 + uSeed)) * t;
+          float len = 0.16 + 0.1 * h11(fi * 2.3 + uSeed);
+          vec2 r = b - head;
+          float along = dot(r, -dir), perp = abs(dot(r, vec2(-dir.y, dir.x)));
+          float fade = smoothstep(0.0, 0.12, t) * (1.0 - smoothstep(0.55, 0.95, t));
+          float tail = clamp(1.0 - along / len, 0.0, 1.0) * step(-0.004, along);
+          float w = (0.0011 + 0.0011 * tail) * (1.0 + 0.5 * uDpr);
+          float streak = tail * tail * (1.0 - smoothstep(0.0, w, perp));
+          float glow = exp(-dot(r, r) / 0.00004);
+          colr += vec3(1.0, 0.95, 0.86) * (streak * 0.9 + glow * 0.8) * fade;
+        }
+      }
+      colr *= 1.0 - 0.22 * smoothstep(0.55, 1.25, length((p - 0.5) * vec2(uAspect, 1.0)));
+      colr += (h21(p * 913.7 + 0.37) - 0.5) / 255.0;
       gl_FragColor = vec4(pow(max(colr, vec3(0.0)), vec3(2.2)), 1.0);
       #include <colorspace_fragment>
     }`,
@@ -662,8 +791,8 @@ const bg = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), bgMat);
 bg.frustumCulled = false; bg.renderOrder = -1000;
 scene.add(bg);
 
-const SUN_L = col('#ffc68c'), SUN_D = col('#ff9f86'), RIM_L = col('#ffb79a'), RIM_D = col('#ff6c8e');
-const HEMI_L = [col('#ffeedd'), col('#8c4b34')], HEMI_D = [col('#d697a8'), col('#2a0b14')];
+const SUN_L = col('#ffcf9a'), SUN_D = col('#ffb88f'), RIM_L = col('#a9bcff'), RIM_D = col('#8b93ff');
+const HEMI_L = [col('#d9dcff'), col('#4a2f3c')], HEMI_D = [col('#8f93d0'), col('#0d0b16')];
 const sun = new THREE.DirectionalLight(SUN_L, 2.7);
 sun.castShadow = true;
 sun.shadow.mapSize.set(coarse ? 1024 : 2048, coarse ? 1024 : 2048);
@@ -675,7 +804,7 @@ const hemi = new THREE.HemisphereLight(HEMI_L[0], HEMI_L[1], 0.55);
 scene.add(hemi);
 const SUN_DIR = new V3(3.2, 4.4, 2.8).normalize(), RIM_DIR = new V3(-2.6, 2.2, -4.6).normalize();
 
-const shadowMat = new THREE.ShadowMaterial({ color: col('#6a2a16'), opacity: 0.3 });
+const shadowMat = new THREE.ShadowMaterial({ color: col('#0b0c22'), opacity: 0.26 });
 const ground = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), shadowMat);
 ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true;
 scene.add(ground);
@@ -691,6 +820,8 @@ const MAT = {
   tulipLeaf: new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: 0.5, clearcoat: 0.25, clearcoatRoughness: 0.4, side: DS, envMapIntensity: 0.7 }),
   stem: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.5, envMapIntensity: 0.6 }),
   twig: new THREE.MeshStandardMaterial({ color: col('#7a9263'), roughness: 0.7 }),
+  bloom: new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: 0.58, sheen: 0.4, sheenRoughness: 0.5, sheenColor: col('#fff4d6'), side: DS, envMapIntensity: 0.55 }),
+  leaf: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.55, side: DS, envMapIntensity: 0.7 }),
   floret: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.82, envMapIntensity: 0.8 }),
   bud: new THREE.MeshStandardMaterial({ color: col('#c3d79c'), roughness: 0.65 }),
   organzaA: new THREE.MeshPhysicalMaterial({ color: col('#140c0f'), transparent: true, opacity: 0.62, roughness: 0.3, sheen: 1, sheenColor: col('#d4ad62'), sheenRoughness: 0.32, side: DS, depthWrite: false, envMapIntensity: 0.9 }),
@@ -729,6 +860,8 @@ const TYPE = {
   rose: { name: 'Rosas', short: 'rosas', one: 'rosa', spacing: 0.62, stemR: 0.026, stemColor: col('#38582a') },
   tulip: { name: 'Tulipanes', short: 'tulipanes', one: 'tulipán', spacing: 0.47, stemR: 0.036, stemColor: col('#8db35e') },
   cloud: { name: 'Flor nube', short: 'flor nube', one: 'flor nube', spacing: 0.56, stemR: 0.012, stemColor: col('#7f9668') },
+  sunflower: { name: 'Girasoles', short: 'girasoles', one: 'girasol', spacing: 0.92, stemR: 0.044, stemColor: col('#4f7a32') },
+  daisy: { name: 'Margaritas', short: 'margaritas', one: 'margarita', spacing: 0.4, stemR: 0.014, stemColor: col('#5f8c3f') },
 };
 const WRAPS = {
   organza: {
@@ -789,7 +922,7 @@ function buildBouquet(S) {
     const order = [...Array(N).keys()].sort((a, b) => key(a) - key(b));
     order.forEach((idx, r) => { assign[idx] = r < nA ? types[0] : types[1]; });
   }
-  const counts = { rose: 0, tulip: 0, cloud: 0 };
+  const counts = { rose: 0, tulip: 0, cloud: 0, sunflower: 0, daisy: 0 };
   assign.forEach(t => counts[t]++);
 
   // --- domo: distribución de Fibonacci sobre un casquete esférico ---
@@ -839,7 +972,7 @@ function buildBouquet(S) {
 
   const st = newArr(true);
   const capCol = col('#c4d79d');
-  const hcOffset = { rose: 0.1, tulip: 0.2, cloud: 0.18 };
+  const hcOffset = { rose: 0.1, tulip: 0.2, cloud: 0.18, sunflower: 0.03, daisy: 0.02 };
   const rimHeads = [];
 
   for (let fi = 0; fi < N; fi++) {
@@ -929,6 +1062,17 @@ function buildBouquet(S) {
         const t = tTie + (1 - tTie) * (vase ? frng.range(0.12, 0.4) : frng.range(0.4, 0.6));
         leafAt(t, frng.range(-0.5, 0.5) + (l ? frng.range(1.0, 1.5) * (frng.next() < 0.5 ? -1 : 1) : 0), 0,
           lk, tpl(lk), MAT.tulipLeaf, frng.range(0.88, 1.08), true);
+      }
+    } else if (type === 'sunflower' || type === 'daisy') {
+      const isSun = type === 'sunflower';
+      const v = (isSun ? 'sun' : 'daisy') + (frng.next() < 0.5 ? 0 : 1);
+      const cv = frng.range(0.94, 1.05);
+      addHead(v, tpl(v), MAT.bloom, isSun ? frng.range(0.9, 1.1) : frng.range(0.85, 1.12),
+        new THREE.Color(cv, cv * frng.range(0.96, 1.03), cv * frng.range(0.95, 1.04)), {});
+      const nL = isSun ? frng.int(1, 2) : frng.int(0, 1), lk = isSun ? 'sunLeaf' : 'daisyLeaf';
+      for (let l = 0; l < nL; l++) {
+        leafAt(tTie + (1 - tTie) * frng.range(isSun ? 0.45 : 0.3, isSun ? 0.75 : 0.65), frng.range(-0.7, 0.7) + (l ? Math.PI * frng.range(0.6, 1.0) : 0),
+          frng.range(0.1, 0.45), lk, tpl(lk), MAT.leaf, frng.range(0.85, 1.15), false);
       }
     } else {
       // Ramificación de 3 o 4 niveles con racimos de florecitas en las puntas.
@@ -1390,10 +1534,10 @@ function requestBuild(animate) { pendingBuild = { animate: animate || (pendingBu
 
 function applyTheme(t) {
   bgMat.uniforms.uDark.value = t;
-  sun.color.copy(SUN_L).lerp(SUN_D, t); sun.intensity = lerp(2.7, 1.55, t);
-  rimLight.color.copy(RIM_L).lerp(RIM_D, t); rimLight.intensity = lerp(1.4, 2.2, t);
+  sun.color.copy(SUN_L).lerp(SUN_D, t); sun.intensity = lerp(2.6, 1.7, t);
+  rimLight.color.copy(RIM_L).lerp(RIM_D, t); rimLight.intensity = lerp(1.6, 2.0, t);
   hemi.color.copy(HEMI_L[0]).lerp(HEMI_D[0], t); hemi.groundColor.copy(HEMI_L[1]).lerp(HEMI_D[1], t); hemi.intensity = lerp(0.55, 0.42, t);
-  shadowMat.opacity = lerp(0.3, 0.5, t); shadowMat.color.copy(col('#6a2a16')).lerp(col('#0d0306'), t);
+  shadowMat.opacity = lerp(0.26, 0.38, t); shadowMat.color.copy(col('#0b0c22')).lerp(col('#020206'), t);
   renderer.toneMappingExposure = lerp(1.0, 0.95, t);
   needsRender = true;
 }
@@ -1403,6 +1547,8 @@ function resize() {
   renderer.setSize(W, H, false);
   camera.aspect = W / H;
   bgMat.uniforms.uAspect.value = W / H;
+  bgMat.uniforms.uRes.value.set(W * renderer.getPixelRatio(), H * renderer.getPixelRatio());
+  bgMat.uniforms.uDpr.value = renderer.getPixelRatio();
   updateViewTargets();
   view.x = view.tx; view.y = view.ty;
   applyView();
@@ -1412,6 +1558,8 @@ function resize() {
 }
 
 let last = performance.now(), slowFrames = 0;
+const SHOWER_EVERY = 7000, SHOWER_LEN = 2.3;
+let nextShower = performance.now() + 1500, showerStart = -1, showerFreeze = null;
 function frame(now) {
   requestAnimationFrame(frame);
   const dt = Math.min(0.1, (now - last) / 1000);
@@ -1441,6 +1589,18 @@ function frame(now) {
     if (controls.target.distanceTo(camTween.target) < 0.002 && Math.abs(d - camTween.dist) < 0.002) camTween = null;
     active = true;
   }
+  // Lluvia de estrellas cada 7 segundos (se omite con movimiento reducido).
+  if (!reduceMotion && now >= nextShower) {
+    showerStart = now; nextShower = now + SHOWER_EVERY;
+    bgMat.uniforms.uSeed.value = Math.random() * 100;
+  }
+  if (showerStart >= 0) {
+    const st = (now - showerStart) / 1000;
+    if (st > SHOWER_LEN) { showerStart = -1; bgMat.uniforms.uShower.value = -1; needsRender = true; }
+    else { bgMat.uniforms.uShower.value = st; active = true; }
+  }
+  if (showerFreeze !== null) { bgMat.uniforms.uShower.value = showerFreeze; active = true; }
+  bgMat.uniforms.uTime.value = now / 1000;
   if (controls.update(dt)) active = true;
   if (active || needsRender) {
     renderer.render(scene, camera);
@@ -1483,7 +1643,7 @@ function syncUI() {
   $('theme').setAttribute('aria-pressed', String(state.dark));
   $('seedOut').textContent = state.seed;
   document.documentElement.dataset.theme = state.dark ? 'dark' : 'light';
-  document.querySelector('meta[name="theme-color"]').content = state.dark ? '#3a0f1c' : '#e9a07c';
+  document.querySelector('meta[name="theme-color"]').content = state.dark ? '#06071a' : '#151a3a';
 }
 
 flowerBtns.forEach(btn => btn.addEventListener('click', () => {
@@ -1569,6 +1729,8 @@ window.__ramo = {
   info: () => ({ calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, dpr, buildMs: stats.buildMs, frames: stats.frames, fitDist }),
   render: () => { needsRender = true; },
   // Coloca la cámara (ángulo horizontal, ángulo polar, factor de distancia); útil para revisar detalles.
+  // Lanza una lluvia ahora; con un número, la congela en ese segundo (para revisar capturas).
+  shower: t => { if (typeof t === 'number') { showerFreeze = t; bgMat.uniforms.uSeed.value = 7.3; } else { showerFreeze = null; nextShower = 0; } },
   view: (theta, phi, f, ty) => {
     if (ty !== undefined && current) controls.target.set(current.center.x, lerp(current.box.min.y, current.box.max.y, ty), current.center.z);
     sph.set(fitDist * f, phi, theta);
